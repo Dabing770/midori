@@ -108,11 +108,15 @@
     if (holiday) text = 'Tänään on pyhä, varmista aukiolo puhelimitse';
     else {
       row.classList.toggle('now', row.dataset.days.length === 1);
-      const { open, close } = row.dataset;
-      if ('unsure' in row.dataset) { text = `Tänään ${say(open)}–${say(close)}, varmista puhelimitse`; }
+      const { open, close, buffet } = row.dataset;
+      // Jos seuraava aukiolopäivä on pyhä, avaamista ei luvata
+      const nextDay = new Date(+today + (weekday === 6 ? 2 : 1) * 864e5);
+      const next = isHoliday(nextDay) ? 'varmista pyhien aukiolo puhelimitse' : weekday === 6 ? 'avataan maanantaina klo 10.30' : weekday === 5 ? 'avataan huomenna klo 11.30' : 'avataan huomenna klo 10.30';
+      if (!open) text = `Tänään suljettu, ${next}`;
       else if (minutes < mins(open)) text = `Avataan tänään klo ${say(open)}`;
-      else if (minutes < mins(close)) { text = `Avoinna tänään klo ${say(close)} asti`; state = 'open'; }
-      else text = 'Suljettu tältä päivältä';
+      else if (minutes < mins(buffet)) { text = `Avoinna klo ${say(close)} asti, buffet klo ${say(buffet)} asti`; state = 'open'; }
+      else if (minutes < mins(close)) { text = `Avoinna klo ${say(close)} asti, nyt à la carte`; state = 'open'; }
+      else text = `Suljettu, ${next}`;
     }
     status.textContent = text; status.dataset.state = state; status.hidden = false;
   }
@@ -131,13 +135,13 @@
   const slide = new Spring(0, x => seg.style.setProperty('--t', x.toFixed(4)));
   const mod2 = n => ((n % 2) + 2) % 2;
   const tri = a => { const m = mod2(a); return m <= 1 ? m : 2 - m; };
-  let turn = 0; // lautasten kierros puolikkaina: parillinen = arki, pariton = viikonloppu
-  const todaySide = weekday === 0 || weekday === 6 ? 1 : 0;
+  let turn = 0; // lautasten kierros puolikkaina: parillinen = arki, pariton = lauantai
+  const todaySide = weekday === 6 ? 1 : 0;
 
   function mark(side) {
     radios[side].checked = true;
-    const when = side ? 'Buffetin hinta lauantaina ja sunnuntaina' : 'Buffetin hinta maanantaista perjantaihin';
-    note.textContent = !holiday && side === todaySide ? 'Buffetin hinta tänään' : when;
+    const when = side ? 'Buffet lauantaina klo 11.30–18' : 'Buffet maanantaista perjantaihin klo 10.30–18';
+    note.textContent = !holiday && weekday && side === todaySide ? `Buffet tänään klo ${side ? '11.30' : '10.30'}–18` : when;
   }
   function settle(next, vTurn = 0, vThumb) {
     turn = next;

@@ -263,6 +263,7 @@ h3 { font-size: 1.25rem; line-height: 1.25; letter-spacing: -.012em; font-weight
 .place-act { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 .place h3 { font-size: 1.5rem; letter-spacing: -.02em; }
 .hours { margin-top: 12px; }
+.place .second { margin-top: 36px; }
 .hours div { display: flex; justify-content: space-between; gap: 16px; padding-block: 14px; border-bottom: 1px solid rgb(255 255 255 / .22); font-size: 1.125rem; }
 .hours dd { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
 .hours .now dt { font-weight: 700; }

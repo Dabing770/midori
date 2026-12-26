@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Midori, sushibuffet Riihimäen Prismassa</title>
-<meta name="description" content="Sushia ja kiinalaista ruokaa kauppakeskus Atomissa Riihimäellä. Buffet arkisin 13,50 €, viikonloppuna 15,50 €. Katso ruokalista ja aukioloajat.">
+<meta name="description" content="Sushia ja kiinalaista ruokaa kauppakeskus Atomissa Riihimäellä. Buffet arkisin 13,50 €, lauantaina 15,50 €. Katso ruokalista ja aukioloajat.">
 <meta name="theme-color" content="#0f6a45">
 <meta property="og:title" content="Midori, sushibuffet Riihimäen Prismassa">
-<meta property="og:description" content="Buffet arkisin 13,50 €, viikonloppuna 15,50 €. Sushia ja kiinalaista ruokaa kauppakeskus Atomissa.">
+<meta property="og:description" content="Buffet arkisin 13,50 €, lauantaina 15,50 €. Sushia ja kiinalaista ruokaa kauppakeskus Atomissa.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fi_FI">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <script src="app.js" defer></script>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Ravintola Midori","servesCuisine":["Sushi","Kiinalainen"],"telephone":"+358458429086","address":{"@type":"PostalAddress","streetAddress":"Etelän Viertotie 2","postalCode":"11130","addressLocality":"Riihimäki","addressCountry":"FI"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:30","closes":"20:00"}]}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Ravintola Midori","servesCuisine":["Sushi","Kiinalainen"],"telephone":"+358458429086","address":{"@type":"PostalAddress","streetAddress":"Etelän Viertotie 2","postalCode":"11130","addressLocality":"Riihimäki","addressCountry":"FI"},"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"10:30","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"11:30","closes":"20:00"}]}
 </script>
 </head>
 <body>
@@ -85,10 +85,10 @@
           <legend class="vh">Buffetin hinta</legend>
           <span class="seg-thumb" aria-hidden="true"></span>
           <label><input type="radio" name="day" value="0" checked><span>Arkipäivä</span></label>
-          <label><input type="radio" name="day" value="1"><span>Viikonloppu</span></label>
-          <span class="seg-ink" aria-hidden="true"><span>Arkipäivä</span><span>Viikonloppu</span></span>
+          <label><input type="radio" name="day" value="1"><span>Lauantai</span></label>
+          <span class="seg-ink" aria-hidden="true"><span>Arkipäivä</span><span>Lauantai</span></span>
         </fieldset>
-        <p class="seg-note" data-note>Buffetin hinta maanantaista perjantaihin</p>
+        <p class="seg-note" data-note>Buffet maanantaista perjantaihin klo 10.30–18</p>
       </div>
 
       <!-- Lautaset ovat kuvitusta, samat hinnat ovat alla olevassa taulukossa -->
@@ -100,7 +100,7 @@
       </div>
       <table class="vh">
         <caption>Buffetin hinnat</caption>
-        <tr><th></th><th scope="col">Arkipäivä</th><th scope="col">Viikonloppu</th></tr>
+        <tr><th></th><th scope="col">Arkipäivä</th><th scope="col">Lauantai</th></tr>
         <tr><th scope="row">Aikuinen</th><td>13,50 €</td><td>15,50 €</td></tr>
         <tr><th scope="row">Lapsi 7–10 v</th><td>11,50 €</td><td>12,50 €</td></tr>
         <tr><th scope="row">Lapsi 2–6 v</th><td>5,50 €</td><td>6,50 €</td></tr>
@@ -444,13 +444,17 @@
       </div>
       <div>
         <h3>Aukioloajat</h3>
-        <!-- Viikonlopun ajat on koottu yrityshakemistoista. Kun ne on varmistettu, poista data-unsure ja alla oleva huomautus. -->
         <dl class="hours">
-          <div data-days="1 2 3 4 5" data-open="10:30" data-close="20:00"><dt>Maanantai–perjantai</dt><dd>10.30–20</dd></div>
-          <div data-days="6" data-open="12:00" data-close="20:00" data-unsure><dt>Lauantai</dt><dd>12–20</dd></div>
-          <div data-days="0" data-open="12:00" data-close="18:00" data-unsure><dt>Sunnuntai</dt><dd>12–18</dd></div>
+          <div data-days="1 2 3 4 5" data-open="10:30" data-close="20:00" data-buffet="18:00"><dt>Maanantai–perjantai</dt><dd>10.30–20</dd></div>
+          <div data-days="6" data-open="11:30" data-close="20:00" data-buffet="18:00"><dt>Lauantai</dt><dd>11.30–20</dd></div>
+          <div data-days="0"><dt>Sunnuntai</dt><dd>Suljettu</dd></div>
         </dl>
-        <p class="fine">Varmista viikonlopun ja pyhien aukiolo puhelimitse.</p>
+        <h3 class="second">Buffet tarjolla</h3>
+        <dl class="hours">
+          <div><dt>Maanantai–perjantai</dt><dd>10.30–18</dd></div>
+          <div><dt>Lauantai</dt><dd>11.30–18</dd></div>
+        </dl>
+        <p class="fine">Klo 18 jälkeen palvelemme à la carte -annoksista. Varmista pyhien aukiolo puhelimitse.</p>
       </div>
     </div>
     <footer class="wrap foot">
